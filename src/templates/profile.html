@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilim</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/profile.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="menu">
+        <a href="/">Ana Sayfa</a>
+        {% if is_admin %}
+            <a href="/societies">Dernekleri Yönet</a>
+        {% else %}
+            <a href="/events">Etkinliklerimi Yönet</a>
+        {% endif %}
+        <a href="/profile">Profilim</a>
+        <a href="/logout">Çıkış Yap</a>
+    </div>
+
+    <h1>Profilim</h1>
+
+    <div style="max-width: 500px;">
+        <form id="profile-form" class="form-container" method="post" action="/profile">
+            <div class="form-group">
+                <label>Kullanıcı Adı</label>
+                <div style="padding: 0.75rem; background-color: var(--bg-light); border-radius: 4px; border: 1px solid var(--border);">
+                    {{ user.username }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="fullname">Ad Soyad</label>
+                <input type="text" id="fullname" name="fullname" value="{{ user.fullname }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Yeni Şifre</label>
+                <input type="password" id="password" name="password" placeholder="Boş bırakın: değiştirmeyin">
+            </div>
+
+            {% if errors and errors|length %}
+            <div class="errors">
+                <ul>
+                    {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div id="profile-status" class="process-status-hidden"></div>
+
+            <button type="submit">Profili Güncelle</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Etkinlik Platformu. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>

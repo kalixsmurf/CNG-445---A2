@@ -1,0 +1,66 @@
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.registration-container {
+    background-color: burlywood;
+    border: 1px solid black;
+    border-radius: 20px;
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+}
+
+.registration-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+input 
+{
+    background-color: rgb(246, 179, 92);
+}
+
+.btn-submit {
+    background-color: darkorchid;
+}
+
+.process-status-hidden {
+    display: none;
+}
+
+.process-status-error {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    color: #b00020;
+}
+
+.process-status-success {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    color: green;
+}
+
+.errors {
+    margin-top: 10px;
+    color: #b00020;
+}
+
+/* Simple top menu shared across pages */
+.menu {
+    margin: 10px 0;
+}
+.menu a {
+    margin-right: 10px;
+}

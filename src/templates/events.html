@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etkinliklerimi Yönet</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/events.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="menu">
+        <a href="/">Ana Sayfa</a>
+        <a href="/events">Etkinliklerimi Yönet</a>
+        <a href="/profile">Profilim</a>
+        <a href="/logout">Çıkış Yap</a>
+    </div>
+
+    <h1>Etkinlik Oluştur</h1>
+
+    <div class="card">
+        <div class="card-body p-3">
+            <form id="events-form" method="post" action="/events">
+                <div class="form-group">
+                    <label for="name">Etkinlik Adı</label>
+                    <input type="text" id="name" name="name" placeholder="Etkinliğin adını girin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time_date">Tarih & Saat</label>
+                    <input type="text" id="time_date" name="time_date" placeholder="Örn: 25 Aralık 2025, 14:00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Dernekler</label>
+                    <div class="checkbox-group">
+                        {% for s in societies %}
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="societies" value="{{ s.societyID }}" id="society_{{ s.societyID }}">
+                            <label for="society_{{ s.societyID }}" style="margin: 0;">{{ s.name }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Açıklama</label>
+                    <textarea id="description" name="description" placeholder="Etkinlik açıklaması" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Giriş Ücreti</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="fee_radio" value="free" id="fee_free" checked>
+                            <label for="fee_free" style="margin: 0;">Ücretsiz</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="fee_radio" value="paid" id="fee_paid">
+                            <label for="fee_paid" style="margin: 0;">Ücretli</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="fee_row" style="display:none;">
+                    <label for="fee">Ücret (₺)</label>
+                    <input type="text" id="fee" name="fee" placeholder="Örn: 10 veya 10.50">
+                </div>
+
+                {% if errors and errors|length %}
+                <div class="errors">
+                    <ul>
+                        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div id="events-status" class="process-status-hidden"></div>
+
+                <button type="submit">Etkinlik Oluştur</button>
+            </form>
+        </div>
+    </div>
+
+    <h2>Oluşturduğum Etkinlikler</h2>
+
+    {% if events and events|length %}
+        {% for e in events %}
+        <div class="card">
+            <div class="card-header">
+                <h3 style="margin: 0;">{{ e.name }}</h3>
+            </div>
+            <div class="card-body p-3">
+                <p><strong>Tarih:</strong> {{ e.time_date }}</p>
+                <p><strong>Açıklama:</strong> {{ e.description }}</p>
+                {% if e.societies %}<p><strong>Dernekler:</strong> {{ e.societies }}</p>{% endif %}
+                <p><strong>Giriş:</strong> {% if e.is_paid %}{{ e.fee }} ₺{% else %}Ücretsiz{% endif %}</p>
+            </div>
+            <div class="card-footer">
+                <a href="/event/{{ e.eventID }}" style="color: var(--primary);">Detayları Gör</a>
+                <a href="/events/delete/{{ e.eventID }}" class="text-danger" onclick="return confirm('Silmek istediğinize emin misiniz?');">Sil</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="card text-center">
+        <p class="text-muted">Henüz etkinlik oluşturmadınız.</p>
+    </div>
+    {% endif %}
+</main>
+
+<footer>
+    <p>&copy; 2025 Etkinlik Platformu. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>

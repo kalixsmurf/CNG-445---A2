@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/login.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="text-center mb-4">
+        <h1>Giriş Yap</h1>
+        <p class="text-muted">Etkinlik platformuna hoş geldiniz</p>
+    </div>
+
+    <div style="max-width: 400px; margin: 0 auto;">
+        <form id="login-form" class="form-container" method="post" action="/login">
+            <div class="form-group">
+                <label for="username">Kullanıcı Adı</label>
+                <input type="text" id="username" name="username" placeholder="Kullanıcı adınızı girin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" name="password" placeholder="Şifrenizi girin" required>
+            </div>
+
+            {% if errors and errors|length %}
+            <div class="errors">
+                <ul>
+                    {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div id="login-status" class="process-status-hidden"></div>
+
+            <button type="submit">Giriş Yap</button>
+
+            <p class="text-center mt-3">
+                Hesabın yok mu? <a href="/register">Kayıt ol</a>
+            </p>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Etkinlik Platformu. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>

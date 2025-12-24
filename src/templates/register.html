@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/register.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="menu">
+        {% if session.get('username') %}
+            {% if session.get('is_admin') %}
+                <a href="/">Ana Sayfa</a>
+                <a href="/societies">Dernekleri Yönet</a>
+                <a href="/profile">Profilim</a>
+                <a href="/logout">Çıkış Yap</a>
+            {% else %}
+                <a href="/">Ana Sayfa</a>
+                <a href="/events">Etkinliklerimi Yönet</a>
+                <a href="/profile">Profilim</a>
+                <a href="/logout">Çıkış Yap</a>
+            {% endif %}
+        {% else %}
+            <a href="/">Ana Sayfa</a>
+            <a href="/login">Giriş Yap</a>
+        {% endif %}
+    </div>
+
+    <div style="max-width: 500px; margin: 0 auto;">
+        <div class="text-center mb-4">
+            <h1>Kayıt Ol</h1>
+            <p class="text-muted">Yeni hesap oluşturun ve etkinliklere katılın</p>
+        </div>
+
+        <form id="registration-form" class="form-container" method="post" action="/register">
+            <div class="form-group">
+                <label for="fullname_input">Ad Soyad</label>
+                <input type="text" name="fullname" id="fullname_input" placeholder="Tam adınızı girin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email_input">E-posta</label>
+                <input type="email" name="email" id="email_input" placeholder="E-posta adresiniz (reg ile başlarsa admin)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username_input">Kullanıcı Adı</label>
+                <input type="text" name="username" id="username_input" placeholder="Kullanıcı adı seçin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password_input">Şifre</label>
+                <input type="password" name="password" id="password_input" placeholder="En az 10 karakter (büyük, küçük, rakam)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password_input_again">Şifre (Doğrula)</label>
+                <input type="password" name="password_again" id="password_input_again" placeholder="Şifreyi tekrar girin" required>
+            </div>
+
+            {% if errors and errors|length %}
+            <div class="errors">
+                <ul>
+                    {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div id="process-status" class="process-status-hidden"></div>
+
+            <button type="submit">Kayıt Ol</button>
+
+            <p class="text-center mt-3">
+                Zaten hesabın var mı? <a href="/login">Giriş yap</a>
+            </p>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Etkinlik Platformu. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>

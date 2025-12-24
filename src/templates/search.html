@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arama Sonuçları</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="../static/js/search.js" defer></script>
+</head>
+<body>
+<main>
+    <div class="menu">
+        <a href="/">Ana Sayfa</a>
+        {% if session.get('is_admin') %}
+            <a href="/societies">Dernekleri Yönet</a>
+        {% else %}
+            <a href="/events">Etkinliklerimi Yönet</a>
+        {% endif %}
+        <a href="/profile">Profilim</a>
+        <a href="/logout">Çıkış Yap</a>
+    </div>
+
+    <h1>Arama Sonuçları</h1>
+
+    {% if grouped %}
+        {% for society, items in results_by_society.items() %}
+            <div class="card">
+                <div class="card-header">
+                    <h2 style="margin: 0;">{{ society }}</h2>
+                </div>
+                <div class="card-body p-3">
+                    {% if items and items|length %}
+                        {% for e in items %}
+                        <div style="padding: 1rem; border-bottom: 1px solid var(--border);">
+                            <h3>{{ e.name }}</h3>
+                            <p><strong>Tarih:</strong> {{ e.time_date }}</p>
+                            <p><strong>Açıklama:</strong> {{ e.description }}</p>
+                            <a href="/event/{{ e.eventID }}">Detayları Gör →</a>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">Bu dernekte uygun etkinlik bulunamadı.</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        {% if results and results|length %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etkinlik Adı</th>
+                        <th>Tarih & Saat</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in results %}
+                    <tr>
+                        <td>{{ e.name }}</td>
+                        <td>{{ e.time_date }}</td>
+                        <td><a href="/event/{{ e.eventID }}">Detayları Gör</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="card text-center">
+                <p class="text-muted">Uygun etkinlik bulunamadı.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <p class="mt-4"><a href="/">← Ana sayfaya dön</a></p>
+</main>
+
+<footer>
+    <p>&copy; 2025 Etkinlik Platformu. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>

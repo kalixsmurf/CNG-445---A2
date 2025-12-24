@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Başarılı</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+<main>
+    <div style="max-width: 600px; margin: 0 auto;">
+        <div class="card">
+            <div class="card-body p-3">
+                <div class="text-center mb-3">
+                    <h1 style="color: var(--success); margin: 0;">✓ Kayıt Başarılı</h1>
+                </div>
+                <p class="text-center mb-3">Hesabınız başarıyla oluşturuldu.</p>
+
+                {% if user %}
+                <div class="success">
+                    <p><strong>Ad Soyad:</strong> {{ user.fullname }}</p>
+                    <p><strong>E-posta:</strong> {{ user.email }}</p>
+                    <p><strong>Kullanıcı Adı:</strong> {{ user.username }}</p>
+                    <p><strong>Rol:</strong> {{ 'Yönetici' if user.is_admin else 'Kullanıcı' }}</p>
+                </div>
+                {% endif %}
+
+                <div class="text-center">
+                    <p><a href="/login" style="display: inline-block; margin-top: 1rem;">Giriş yapın →</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Etkinlik Platformu. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>
